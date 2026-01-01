@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🔥 Eliminação de Aniversários 🔥</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #ffffff;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    input {
+      padding: 10px;
+      width: 80%;
+      max-width: 300px;
+      margin-bottom: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      cursor: pointer;
+    }
+    .resultado {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>  <h1>🎂 Eliminação de Aniversários 🎂</h1>
+  <p>Pesquise um aniversário para saber se ainda está no jogo</p>  <input type="text" id="busca" placeholder="Ex: 12 de março" />
+  <br />
+  <button onclick="verificar()">Pesquisar</button>  <div class="resultado" id="resultado"></div>  <script>
+    // Lista de aniversários ainda ativos
+    const aniversariosAtivos = [
+      "1 de janeiro",
+      "15 de fevereiro",
+      "20 de março",
+      "10 de abril"
+      // você pode adicionar ou remover
+    ];
+
+    function verificar() {
+      const busca = document.getElementById("busca").value.toLowerCase().trim();
+      const resultado = document.getElementById("resultado");
+
+      const encontrado = aniversariosAtivos.some(a => a.toLowerCase() === busca);
+
+      if (!busca) {
+        resultado.innerText = "Digite um aniversário.";
+        return;
+      }
+
+      if (encontrado) {
+        resultado.innerText = "✅ Esse aniversário AINDA está no jogo!";
+      } else {
+        resultado.innerText = "❌ Esse aniversário já foi ELIMINADO.";
+      }
+    }
+  </script></body>
+  </html>
